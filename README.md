@@ -6,6 +6,8 @@
 
 Adds integration of the Chameleon template language to Flask and Quart.
 
+**Consider chameleon-rs.** This project is still maintained and works as it always has, but we now recommend [chameleon-rs](https://github.com/mikeckennedy/chameleon-rs) for new and existing apps. It runs the same Chameleon templates several times faster, fixes a number of long-standing Chameleon bugs, and includes this package's functionality as `chameleon_rs.flask`. If you'd rather not change your code, a single `chameleon_rs.compat.install()` call at startup runs your existing `chameleon_flask` app on chameleon-rs.
+
 📖 **Documentation**: [mkennedy.codes/docs/chameleon-flask](https://mkennedy.codes/docs/chameleon-flask/)
 
 This README is the short version. The user guide tells the whole story:

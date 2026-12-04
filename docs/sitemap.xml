@@ -2,145 +2,145 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://mkennedy.codes/docs/chameleon-flask/</loc>
-    <lastmod>2026-11-07</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://mkennedy.codes/docs/chameleon-flask/user-guide/</loc>
-    <lastmod>2026-11-07</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://mkennedy.codes/docs/chameleon-flask/user-guide/async-flask-and-quart.html</loc>
-    <lastmod>2026-11-07</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://mkennedy.codes/docs/chameleon-flask/user-guide/decorating-views.html</loc>
-    <lastmod>2026-11-07</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://mkennedy.codes/docs/chameleon-flask/user-guide/faq.html</loc>
-    <lastmod>2026-11-07</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://mkennedy.codes/docs/chameleon-flask/user-guide/friendly-404s.html</loc>
-    <lastmod>2026-11-07</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://mkennedy.codes/docs/chameleon-flask/user-guide/getting-started.html</loc>
-    <lastmod>2026-11-07</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://mkennedy.codes/docs/chameleon-flask/user-guide/how-it-works.html</loc>
-    <lastmod>2026-11-07</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://mkennedy.codes/docs/chameleon-flask/user-guide/testing.html</loc>
-    <lastmod>2026-11-07</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://mkennedy.codes/docs/chameleon-flask/user-guide/troubleshooting.html</loc>
-    <lastmod>2026-11-07</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://mkennedy.codes/docs/chameleon-flask/user-guide/writing-templates.html</loc>
-    <lastmod>2026-11-07</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://mkennedy.codes/docs/chameleon-flask/reference/</loc>
-    <lastmod>2026-11-07</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://mkennedy.codes/docs/chameleon-flask/reference/FlaskChameleonException.html</loc>
-    <lastmod>2026-11-07</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://mkennedy.codes/docs/chameleon-flask/reference/FlaskChameleonNotFoundException.html</loc>
-    <lastmod>2026-11-07</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://mkennedy.codes/docs/chameleon-flask/reference/engine.clear.html</loc>
-    <lastmod>2026-11-07</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://mkennedy.codes/docs/chameleon-flask/reference/engine.render.html</loc>
-    <lastmod>2026-11-07</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://mkennedy.codes/docs/chameleon-flask/reference/global_init.html</loc>
-    <lastmod>2026-11-07</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://mkennedy.codes/docs/chameleon-flask/reference/not_found.html</loc>
-    <lastmod>2026-11-07</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://mkennedy.codes/docs/chameleon-flask/reference/response.html</loc>
-    <lastmod>2026-11-07</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://mkennedy.codes/docs/chameleon-flask/reference/template.html</loc>
-    <lastmod>2026-11-07</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://mkennedy.codes/docs/chameleon-flask/changelog.html</loc>
-    <lastmod>2026-11-07</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://mkennedy.codes/docs/chameleon-flask/license.html</loc>
-    <lastmod>2026-11-07</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mkennedy.codes/docs/chameleon-flask/package-info.html</loc>
-    <lastmod>2026-11-07</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mkennedy.codes/docs/chameleon-flask/skills.html</loc>
-    <lastmod>2026-11-07</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
