@@ -29,3 +29,30 @@
 
 - [FlaskChameleonException](https://mkennedy.codes/docs/chameleon-flask/reference/FlaskChameleonException.html): Base exception for all chameleon-flask errors
 - [FlaskChameleonNotFoundException](https://mkennedy.codes/docs/chameleon-flask/reference/FlaskChameleonNotFoundException.html): Raised by `not_found()` to signal that a view should render a 404 page
+
+### User Guide
+
+- [User Guide](https://mkennedy.codes/docs/chameleon-flask/user-guide/index.html)
+
+#### Get started
+
+- [Getting started](https://mkennedy.codes/docs/chameleon-flask/user-guide/getting-started.html)
+- [Writing templates](https://mkennedy.codes/docs/chameleon-flask/user-guide/writing-templates.html)
+
+#### Using chameleon-flask
+
+- [Decorating views](https://mkennedy.codes/docs/chameleon-flask/user-guide/decorating-views.html)
+- [Friendly 404s and error pages](https://mkennedy.codes/docs/chameleon-flask/user-guide/friendly-404s.html)
+- [Async views, Flask, and Quart](https://mkennedy.codes/docs/chameleon-flask/user-guide/async-flask-and-quart.html)
+- [Testing](https://mkennedy.codes/docs/chameleon-flask/user-guide/testing.html)
+- [Troubleshooting](https://mkennedy.codes/docs/chameleon-flask/user-guide/troubleshooting.html)
+
+#### Under the hood
+
+- [How it works](https://mkennedy.codes/docs/chameleon-flask/user-guide/how-it-works.html)
+- [FAQ](https://mkennedy.codes/docs/chameleon-flask/user-guide/faq.html)
+
+### Agent Skill and Full Context
+
+- [Agent Skill (SKILL.md)](https://mkennedy.codes/docs/chameleon-flask/skill.md): how to use the package, in one page for AI agents
+- [Full Documentation (llms-full.txt)](https://mkennedy.codes/docs/chameleon-flask/llms-full.txt): the API reference and guide in one file
