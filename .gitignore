@@ -170,3 +170,6 @@ docs/build-timings.json
 /temp/
 # Local note for an upstream Great Docs bug report (see the file); not project docs.
 /great-docs-anchor-quirk.md
+/docs-source/_quarto/
+/docs-source/_site/
+/docs-source/.cache/

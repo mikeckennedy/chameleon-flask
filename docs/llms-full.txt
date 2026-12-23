@@ -12,6 +12,8 @@ global_init(template_folder: str, auto_reload: bool = False, cache_init: bool = 
 
 Initialize the Chameleon template engine.
 
+::: {.doc-text}
+
 Point the library at your templates folder once, at app startup, and every decorated
 view in the process knows where to look from then on. Under the hood this creates a
 single Chameleon `PageTemplateLoader`, which compiles each template to Python bytecode
@@ -25,38 +27,62 @@ first.
 
 Call this before any decorated view is defined: the bare `@template` form resolves its
 template file name at decoration time and relies on the folder recorded here.
+:::
 
-Args:
-    template_folder: Path to the template directory.
-    auto_reload: Re-read a template whenever its file changes. Exactly what you want
-        while editing templates and an unneeded file check per render in production,
-        so tie it to your dev-mode flag.
-    cache_init: If True, do nothing when the engine is already initialized.
-    restricted_namespace: If True, only TAL/METAL/i18n namespaced attributes are allowed
-        in templates. Set it to False to let attribute-based JavaScript frameworks such
-        as Alpine.js and Vue use their shorthand (`@click`, `:class`, `x-data`).
+## Parameters {.doc-parameters}
 
-Raises:
-    FlaskChameleonException: If `template_folder` is empty or is not a directory.
+::: {.doc-definition-items}
+<code>[template_folder]{.doc-parameter-name}[:]{.doc-parameter-annotation-sep} [str]{.doc-parameter-annotation}</code>
 
-Examples:
-    ```python
-    from pathlib import Path
-    import chameleon_flask
+:   Path to the template directory.
 
-    dev_mode = True
-    folder = Path(__file__).resolve().parent / 'templates'
-    chameleon_flask.global_init(str(folder), auto_reload=dev_mode)
-    ```
+<code>[auto_reload]{.doc-parameter-name}[:]{.doc-parameter-annotation-sep} [bool]{.doc-parameter-annotation} [=]{.doc-parameter-default-sep .op} [[False]{.va}]{.doc-parameter-default}</code>
+
+:   Re-read a template whenever its file changes. Exactly what you want
+    while editing templates and an unneeded file check per render in production,
+    so tie it to your dev-mode flag.
+
+<code>[cache_init]{.doc-parameter-name}[:]{.doc-parameter-annotation-sep} [bool]{.doc-parameter-annotation} [=]{.doc-parameter-default-sep .op} [[True]{.va}]{.doc-parameter-default}</code>
+
+:   If True, do nothing when the engine is already initialized.
+
+<code>[restricted_namespace]{.doc-parameter-name}[:]{.doc-parameter-annotation-sep} [bool]{.doc-parameter-annotation} [=]{.doc-parameter-default-sep .op} [[True]{.va}]{.doc-parameter-default}</code>
+
+:   If True, only TAL/METAL/i18n namespaced attributes are allowed
+    in templates. Set it to False to let attribute-based JavaScript frameworks such
+    as Alpine.js and Vue use their shorthand (`@click`, `:class`, `x-data`).
+:::
+
+## Raises {.doc-raises}
+
+::: {.doc-definition-items}
+<code> [FlaskChameleonException]{.doc-parameter-annotation}</code>
+
+:   If `template_folder` is empty or is not a directory.
+:::
+
+## Examples {.doc-examples}
+
+```python
+from pathlib import Path
+import chameleon_flask
+
+dev_mode = True
+folder = Path(__file__).resolve().parent / 'templates'
+chameleon_flask.global_init(str(folder), auto_reload=dev_mode)
+```
 
 clear() -> None
 
 Reset the template engine to its uninitialized state.
 
+::: {.doc-text}
+
 Forgets the cached template loader and the template folder, so the next `global_init()`
 call starts from scratch with whatever settings it is given. An app will rarely need
 this; it exists for test suites that initialize the engine against different template
 folders and must not leak state from one test into the next.
+:::
 
 
 ## Decorating views
@@ -64,9 +90,11 @@ folders and must not leak state from one test into the next.
 The decorator that turns a view returning a dict into a rendered response, sync or async, and the one call that swaps the page for a friendly 404.
 
 
-template(template_file: collections.abc.Callable[..., Any] | str | None = None, content_type: str = 'text/html', status_code: int = 200) -> collections.abc.Callable[..., typing.Any]
+template(template_file: Callable[..., Any] | str | None = None, content_type: str = 'text/html', status_code: int = 200) -> Callable[..., Any]
 
 Decorate a Flask or Quart view method to render a Chameleon template.
+
+::: {.doc-text}
 
 This is the decorator the library is built around. The view underneath it returns a
 plain `dict`, and the decorator renders that dict through the template into a finished
@@ -91,38 +119,63 @@ see the coroutine function and a clear error is raised.
 
 Put the route decorator outermost and `@template` directly below it. The route must
 register the wrapper that produces a `Response`, not the raw view.
+:::
 
-Args:
-    template_file: Optional, the Chameleon template file (path relative to the
-        template folder, e.g. `home/index.pt`). Derived from the view when omitted.
-    content_type: The content type of the response (defaults to `text/html`).
-    status_code: Default status code for responses. For example 201 on a POST/create action.
+## Parameters {.doc-parameters}
 
-Returns:
-    The decorator to be consumed by Flask or Quart.
+::: {.doc-definition-items}
+<code>[template_file]{.doc-parameter-name}[:]{.doc-parameter-annotation-sep} [Callable[..., Any] | str | None]{.doc-parameter-annotation} [=]{.doc-parameter-default-sep .op} [None]{.doc-parameter-default}</code>
 
-Raises:
-    FlaskChameleonException: At request time, if the view returns anything other
-        than a `dict` or a recognized `Response` object, or if `global_init()`
-        was never called.
+:   Optional, the Chameleon template file (path relative to the
+    template folder, e.g. `home/index.pt`). Derived from the view when omitted.
 
-Examples:
-    ```python
-    @app.get('/')
-    @chameleon_flask.template('home/index.pt')
-    def index():
-        return {'message': 'Hello world'}
+<code>[content_type]{.doc-parameter-name}[:]{.doc-parameter-annotation-sep} [str]{.doc-parameter-annotation} [=]{.doc-parameter-default-sep .op} [[&quot;text/html&quot;]{.st}]{.doc-parameter-default}</code>
+
+:   The content type of the response (defaults to `text/html`).
+
+<code>[status_code]{.doc-parameter-name}[:]{.doc-parameter-annotation-sep} [int]{.doc-parameter-annotation} [=]{.doc-parameter-default-sep .op} [[200]{.dv}]{.doc-parameter-default}</code>
+
+:   Default status code for responses. For example 201 on a POST/create action.
+:::
+
+## Returns {.doc-returns}
+
+::: {.doc-definition-items}
+<code> [Callable[..., Any]]{.doc-parameter-annotation}</code>
+
+:   The decorator to be consumed by Flask or Quart.
+:::
+
+## Raises {.doc-raises}
+
+::: {.doc-definition-items}
+<code> [FlaskChameleonException]{.doc-parameter-annotation}</code>
+
+:   At request time, if the view returns anything other
+    than a `dict` or a recognized `Response` object, or if `global_init()`
+    was never called.
+:::
+
+## Examples {.doc-examples}
+
+```python
+@app.get('/')
+@chameleon_flask.template('home/index.pt')
+def index():
+    return {'message': 'Hello world'}
 
 
-    @app.get('/listing')
-    @chameleon_flask.template  # Bare: renders {module}/{function_name}.html or .pt
-    async def listing():
-        return {'items': await db.all_items()}
-    ```
+@app.get('/listing')
+@chameleon_flask.template  # Bare: renders {module}/{function_name}.html or .pt
+async def listing():
+    return {'items': await db.all_items()}
+```
 
 not_found(four04template_file: str = 'errors/404.pt') -> NoReturn
 
 Abort the current view and render a friendly 404 page.
+
+::: {.doc-text}
 
 Somewhere in most views there is a lookup that can come up empty: an item id that was
 deleted last week, a slug that never existed. Call this at that point, inside a view
@@ -132,26 +185,38 @@ decorated with `@template`, and stop worrying about the rest of the function. It
 
 The 404 page is rendered with an empty model, `text/html` content type, and status
 code 404; the view's own `content_type` and `status_code` do not apply to this path.
+:::
 
-Args:
-    four04template_file: The template to render for the 404 response. Defaults to
-        `errors/404.pt`; an empty or blank value falls back to that same default.
+## Parameters {.doc-parameters}
 
-Raises:
-    FlaskChameleonNotFoundException: Always; the `@template` decorator turns it
-        into the rendered 404 response.
+::: {.doc-definition-items}
+<code>[four04template_file]{.doc-parameter-name}[:]{.doc-parameter-annotation-sep} [str]{.doc-parameter-annotation} [=]{.doc-parameter-default-sep .op} [[&quot;errors/404.pt&quot;]{.st}]{.doc-parameter-default}</code>
 
-Examples:
-    ```python
-    @app.get('/catalog/item/<int:item_id>')
-    @chameleon_flask.template('catalog/item.pt')
-    def item(item_id: int):
-        item = service.get_item_by_id(item_id)
-        if not item:
-            chameleon_flask.not_found()
+:   The template to render for the 404 response. Defaults to
+    `errors/404.pt`; an empty or blank value falls back to that same default.
+:::
 
-        return {'item': item}
-    ```
+## Raises {.doc-raises}
+
+::: {.doc-definition-items}
+<code> [FlaskChameleonNotFoundException]{.doc-parameter-annotation}</code>
+
+:   Always; the `@template` decorator turns it
+    into the rendered 404 response.
+:::
+
+## Examples {.doc-examples}
+
+```python
+@app.get('/catalog/item/<int:item_id>')
+@chameleon_flask.template('catalog/item.pt')
+def item(item_id: int):
+    item = service.get_item_by_id(item_id)
+    if not item:
+        chameleon_flask.not_found()
+
+    return {'item': item}
+```
 
 
 ## Direct rendering
@@ -159,55 +224,104 @@ Examples:
 For error handlers, conditional branches, and anywhere else the decorator cannot reach: a template straight to a Response, or straight to an HTML string.
 
 
-response(template_file: str, content_type: str = 'text/html', status_code: int = 200, **template_data: Any) -> flask.wrappers.Response
+response(template_file: str, content_type: str = 'text/html', status_code: int = 200, **template_data: Any) -> flask.Response
 
 Render a Chameleon template directly to a `flask.Response`.
+
+::: {.doc-text}
 
 The `@template` decorator is the comfortable path, but it cannot reach everywhere.
 Error handlers are registered with Flask directly, a view may need to render a
 different template down one branch, and a helper may build a response for a view to
 return. All of them have the same need: a template, a model, and a finished response.
 This function meets that need in one call.
+:::
 
-Args:
-    template_file: The Chameleon template file (path relative to the template folder).
-    content_type: The content type of the response (defaults to `text/html`).
-    status_code: The HTTP status code of the response (defaults to 200).
-    **template_data: Values passed to the template as the model.
+## Parameters {.doc-parameters}
 
-Returns:
-    The rendered `flask.Response`.
+::: {.doc-definition-items}
+<code>[template_file]{.doc-parameter-name}[:]{.doc-parameter-annotation-sep} [str]{.doc-parameter-annotation}</code>
 
-Raises:
-    FlaskChameleonException: If `global_init()` has not been called yet.
+:   The Chameleon template file (path relative to the template folder).
 
-Examples:
-    ```python
-    @app.errorhandler(500)
-    def server_error(e):
-        return chameleon_flask.response('errors/500.pt', status_code=500)
-    ```
+<code>[content_type]{.doc-parameter-name}[:]{.doc-parameter-annotation-sep} [str]{.doc-parameter-annotation} [=]{.doc-parameter-default-sep .op} [[&quot;text/html&quot;]{.st}]{.doc-parameter-default}</code>
+
+:   The content type of the response (defaults to `text/html`).
+
+<code>[status_code]{.doc-parameter-name}[:]{.doc-parameter-annotation-sep} [int]{.doc-parameter-annotation} [=]{.doc-parameter-default-sep .op} [[200]{.dv}]{.doc-parameter-default}</code>
+
+:   The HTTP status code of the response (defaults to 200).
+
+<code>[**template_data]{.doc-parameter-name}[:]{.doc-parameter-annotation-sep} [Any]{.doc-parameter-annotation}</code>
+
+:   Values passed to the template as the model.
+:::
+
+## Returns {.doc-returns}
+
+::: {.doc-definition-items}
+<code> [flask.Response]{.doc-parameter-annotation}</code>
+
+:   The rendered `flask.Response`.
+:::
+
+## Raises {.doc-raises}
+
+::: {.doc-definition-items}
+<code> [FlaskChameleonException]{.doc-parameter-annotation}</code>
+
+:   If `global_init()` has not been called yet.
+:::
+
+## Examples {.doc-examples}
+
+```python
+@app.errorhandler(500)
+def server_error(e):
+    return chameleon_flask.response('errors/500.pt', status_code=500)
+```
 
 render(template_file: str, **template_data: Any) -> str
 
 Render a Chameleon template to an HTML string.
 
+::: {.doc-text}
+
 This is the bottom rung of the ladder: a model goes in, HTML comes out, and nothing is
 wrapped in a response. Reach for it when you want the markup itself, for example to
 build an email body or to tuck rendered HTML into a JSON payload. Decorated views and
 `response()` both end up here.
+:::
 
-Args:
-    template_file: The Chameleon template file (path relative to the template folder).
-    **template_data: Values passed to the template as the model.
+## Parameters {.doc-parameters}
 
-Returns:
-    The rendered HTML as a string.
+::: {.doc-definition-items}
+<code>[template_file]{.doc-parameter-name}[:]{.doc-parameter-annotation-sep} [str]{.doc-parameter-annotation}</code>
 
-Raises:
-    FlaskChameleonException: If `global_init()` has not been called yet, or if
-        `template_data` contains the key `encoding`, which Chameleon reserves as a
-        render argument and cannot expose to the template.
+:   The Chameleon template file (path relative to the template folder).
+
+<code>[**template_data]{.doc-parameter-name}[:]{.doc-parameter-annotation-sep} [Any]{.doc-parameter-annotation}</code>
+
+:   Values passed to the template as the model.
+:::
+
+## Returns {.doc-returns}
+
+::: {.doc-definition-items}
+<code> [str]{.doc-parameter-annotation}</code>
+
+:   The rendered HTML as a string.
+:::
+
+## Raises {.doc-raises}
+
+::: {.doc-definition-items}
+<code> [FlaskChameleonException]{.doc-parameter-annotation}</code>
+
+:   If `global_init()` has not been called yet, or if
+    `template_data` contains the key `encoding`, which Chameleon reserves as a
+    render argument and cannot expose to the template.
+:::
 
 
 ## Exceptions
@@ -215,30 +329,53 @@ Raises:
 The base error for everything the engine raises on purpose, and the not-found signal that `not_found()` raises and `@template` catches. Importable from `chameleon_flask` directly or from `chameleon_flask.exceptions`.
 
 
-FlaskChameleonException
+FlaskChameleonException()
 
 Base exception for all chameleon-flask errors.
+
+::: {.doc-text}
 
 Catch this to handle anything the library raises on purpose, from a missing
 `global_init()` call to a view that returned something other than a `dict` or a
 `Response`. The message always says what went wrong and, where there is one, the fix.
+:::
 
 FlaskChameleonNotFoundException(message: str | None = None, four04template_file: str = 'errors/404.pt')
 
 Raised by `not_found()` to signal that a view should render a 404 page.
 
+::: {.doc-text}
+
 You will rarely raise or catch this yourself. `not_found()` raises it from deep inside
 a view, the `@template` decorator catches it on the way out and renders its
 `template_file` with an empty model and status code 404. It only escapes if the view
 is not decorated, which is the one situation where you might want to catch it.
+:::
 
-Args:
-    message: Optional description of the missing resource.
-    four04template_file: The template to render for the 404 response.
+## Parameters {.doc-parameters}
 
-Attributes:
-    message: The message passed in, if any.
-    template_file: The template the decorator will render for the 404 response.
+::: {.doc-definition-items}
+<code>[message]{.doc-parameter-name}[:]{.doc-parameter-annotation-sep} [str | None]{.doc-parameter-annotation} [=]{.doc-parameter-default-sep .op} [None]{.doc-parameter-default}</code>
+
+:   Optional description of the missing resource.
+
+<code>[four04template_file]{.doc-parameter-name}[:]{.doc-parameter-annotation-sep} [str]{.doc-parameter-annotation} [=]{.doc-parameter-default-sep .op} [[&quot;errors/404.pt&quot;]{.st}]{.doc-parameter-default}</code>
+
+:   The template to render for the 404 response.
+:::
+
+## Attributes {.doc-attributes}
+
+::: {.doc-definition-items}
+<code>[message]{.doc-parameter-name}[:]{.doc-parameter-annotation-sep} [str | None]{.doc-parameter-annotation}</code>
+
+:   The message passed in, if any.
+
+<code>[template_file]{.doc-parameter-name}[:]{.doc-parameter-annotation-sep} [str]{.doc-parameter-annotation}</code>
+
+:   The template the decorator will render for the 404 response.
+:::
+
 
 
 ----------------------------------------------------------------------

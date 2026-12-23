@@ -12,15 +12,13 @@ async def async_world():
 
 The interesting part is what happens when you stack your own decorators on an async view, because that is where web frameworks get picky.
 
-
-# Why decorator order used to matter
+## Why decorator order used to matter
 
 Frameworks decide how to call a view by looking at the function they registered. Flask checks whether that function is a coroutine function; if it is, Flask awaits it, and if it is not, Flask calls it and expects a response back. Now stack a `login_required` decorator on an async view. `login_required` is almost always a plain `def` wrapper, so the function Flask registers is a plain function, even though the view underneath is async. Flask calls it, gets a coroutine object instead of a response, and fails with `TypeError: The view function did not return a valid response ... but it was a coroutine`.
 
 Through 0.6.2 the only cure was a rule: put `@template` directly under the route decorator and your sync decorators beneath it, using `functools.wraps`. The rule still produces the best-behaved code, and it is still required on Quart, but on Flask with Python 3.12 or newer it is no longer required.
 
-
-# Flask: any order works
+## Flask: any order works
 
 On Python 3.12 and newer, calling a decorated async view returns an object that awaits like the coroutine it wraps, so Flask, Quart, and `asyncio.run()` all treat it as one. The same object is also a WSGI callable. When a sync decorator outside `@template` hands it to Flask without awaiting it, Flask does what it does with any callable return value: it runs it as a WSGI application, and the view runs to completion through the same `asgiref` machinery Flask uses for its own async views. The result is that every arrangement below serves the page. Each row was verified against Flask with a test client:
 
@@ -35,8 +33,7 @@ On Python 3.12 and newer, calling a decorated async view returns an object that 
 
 A decorator with an early return, such as `login_required` redirecting to the login page, works in every "Works" cell too. The redirect is a `Response`, and it passes straight through whichever path it takes.
 
-
-# Quart and older Pythons: the one rule
+## Quart and older Pythons: the one rule
 
 On Quart, and on Flask under Python 3.10 or 3.11, the framework has to see a coroutine function to await the view, and a plain sync decorator stacked outside `@template` hides it. So keep `@template` directly under the route, and put your own sync decorators beneath it with `functools.wraps`:
 
@@ -66,8 +63,7 @@ async def settings():
 
 `functools.wraps` records the wrapped function on the wrapper, and `@template` follows that chain to find the `async def` underneath, so it installs the awaiting wrapper and the framework sees a coroutine function. Without `wraps` the `async def` is invisible, the sync wrapper is installed, and when it discovers an awaitable where it expected a dict it closes the stray coroutine and raises a [FlaskChameleonException](../reference/FlaskChameleonException.md#chameleon_flask.FlaskChameleonException) that names this fix.
 
-
-# Or make the decorator async
+## Or make the decorator async
 
 The other way out, on every framework and every Python, is a decorator that is itself async and awaits whatever it wraps:
 
@@ -84,13 +80,11 @@ def login_required(f):
 
 This is the shape to reach for when a decorator is shared between sync and async views, since the `isawaitable` check makes it indifferent to which kind it wraps, and it works in either position.
 
-
-# Flask needs the `async` extra
+## Flask needs the `async` extra
 
 Flask runs `async def` views through the `asgiref` package, and it refuses to register one without it: `RuntimeError: Install Flask with the 'async' extra in order to use async views.` This library depends on `flask[async]`, so a normal install already has it. If you see that error, Flask was installed another way, without the extra, and `pip install 'flask[async]'` fixes it.
 
-
-# Quart
+## Quart
 
 Quart is the async-first sibling of Flask, with the same API shape, and the decorator does not know or care which one it is running under:
 
@@ -112,8 +106,7 @@ Return a dict for the template or a `quart.Response` to pass through, exactly as
 
 The decorator-order rule above does apply on Quart, because Quart awaits only what it recognizes as a coroutine function and does not run callables the way Flask does.
 
-
-# `auto_reload` in development and production
+## `auto_reload` in development and production
 
 `global_init(template_folder, auto_reload=True)` makes Chameleon check a template's modification time on each render and recompile when the file changed. That is what lets you edit a `.pt` file and refresh the browser. It costs a file stat per render, and in production it buys nothing, because the templates do not change until the next deploy. Tie it to your dev-mode flag so production renders from the compiled cache and never touches the disk:
 

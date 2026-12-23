@@ -2,8 +2,7 @@
 
 `@template` is the decorator the library is built around, and it has a small number of rules. Most of them exist because someone, usually the author, got them wrong once. Here they are in the order you are likely to meet them.
 
-
-# Rule one: return a dict, or a Response, and nothing else
+## Rule one: return a dict, or a Response, and nothing else
 
 A decorated view returns one of two things. A `dict` becomes the template's model, each key a name the template can use:
 
@@ -31,8 +30,7 @@ Anything else, a string, a tuple, a list, `None` from a forgotten `return`, rais
 
 Pass-through detection works on the `werkzeug` base class that `flask.Response`, `quart.Response`, and any subclass of either share, so your own `Response` subclasses pass through too.
 
-
-# Rule two: paths are relative to the templates folder
+## Rule two: paths are relative to the templates folder
 
 The string you give the decorator is resolved against the folder passed to [global_init()](../reference/global_init.md#chameleon_flask.global_init), never against the module that holds the view:
 
@@ -44,8 +42,7 @@ Chameleon's own `load:` expressions, used for METAL layouts, are relative to the
 
 A path that does not exist is not caught when the view is decorated. It surfaces at the first request, as Chameleon's `ValueError: Template not found`. [Testing](testing.md) shows the three-line test that catches it before a user does.
 
-
-# Rule three: the bare form derives the name from the view
+## Rule three: the bare form derives the name from the view
 
 If you name templates after the views that render them, you can stop naming them at all. Use the decorator bare, with or without parentheses, and the template file is derived from the view:
 
@@ -61,8 +58,7 @@ The rule is `{last segment of the module name}/{function name}`, so a view named
 
 The name is resolved once, at decoration time, when Python imports the module. That has one consequence: [global_init()](../reference/global_init.md#chameleon_flask.global_init) must have run before the module that holds the view is imported. If it has not, the decorator assumes a folder named `templates` relative to the working directory, which is the wrong folder for almost everyone. Call [global_init()](../reference/global_init.md#chameleon_flask.global_init) in your app module before you import your views, and the bare form never surprises you.
 
-
-# Rule four: content type and status code live on the decorator
+## Rule four: content type and status code live on the decorator
 
 Templates are not only for HTML pages. The decorator takes the content type and the default status code, and the same machinery serves XML, text, or a `201 Created` after a POST:
 
@@ -84,8 +80,7 @@ The keyword is `content_type`. An early release called it `mimetype`, and that s
 
 These two settings apply to the template path only. A `Response` you return yourself keeps its own values, and the 404 path described in [Friendly 404s and error pages](friendly-404s.md) always uses `text/html` and `404`.
 
-
-# Rule five: the route decorator goes outermost
+## Rule five: the route decorator goes outermost
 
 ``` python
 @app.get('/')                          # 1. outermost: registers the function with Flask
@@ -98,8 +93,7 @@ Flask registers whatever the route decorator receives, and it has to receive the
 
 Your own decorators go between `@template` and the function, and for sync views any decorator works there. Async views have more history: on Flask with Python 3.12 or newer any arrangement works, while Quart and older Pythons need your sync decorators beneath `@template` and using `functools.wraps`. [Async views, Flask, and Quart](async-flask-and-quart.md) has the full table.
 
-
-# Blueprints
+## Blueprints
 
 Nothing changes. The engine is process-wide, so a blueprint's views decorate exactly like the app's own, and the bare form uses the blueprint module's name just as you would hope:
 
@@ -120,8 +114,7 @@ def item(item_id: int):
 
 Register the blueprint after [global_init()](../reference/global_init.md#chameleon_flask.global_init) has run, which in a normal app means [global_init()](../reference/global_init.md#chameleon_flask.global_init) sits above the blueprint imports in `app.py`.
 
-
-# Rendering without the decorator
+## Rendering without the decorator
 
 The decorator cannot reach everywhere. Flask's error handlers are registered directly, and sometimes you want the HTML as a string for an email body or a JSON payload. Two functions cover those cases.
 
@@ -142,8 +135,7 @@ mailer.send(user.email, subject='Welcome', html=html)
 
 It lives on the `engine` module rather than the package root because most apps never need it, but it is a public, documented function.
 
-
-# A layout for the templates folder
+## A layout for the templates folder
 
 The library has no opinion about folder structure, but the one the bare decorator rewards has held up well: one folder per view module, errors in their own folder, and the METAL layouts somewhere shared:
 

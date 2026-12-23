@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Post-process the mirrored docs/ site after a Great Docs build.
 
-Run by build_docs.py after mirroring great-docs/_site -> docs/. Each fix is narrow and
+Run by build_docs.py after mirroring docs-source/_site -> docs/. Each fix is narrow and
 idempotent, and the replacement count is printed so a silent no-op is visible when a
 future Great Docs release changes its output markup.
 
@@ -9,37 +9,35 @@ Fixes:
 1. The navbar version badge comes from the latest GitHub Release at build time, so docs
    built before that release is published (the normal order: build docs, commit, tag,
    release) show the previous version. The badge is rewritten to the pyproject.toml
-   version. Its "Released" date comes from, in order: the GitHub release Great Docs
-   fetched (when its version matches), the git tag for that version, or nothing.
+   version. Its "Released" date is the git tag's for that version, or nothing.
+2. In a parameter's type, Pandoc turns `Callable[..., Any]` into `Callable[…, Any]`, with
+   one ellipsis character, which isn't valid Python once copied. Put the three dots back.
 """
 
 from __future__ import annotations
 
 import argparse
-import json
 import re
 import subprocess
 import sys
 import tomllib
 from pathlib import Path
+from typing import Optional
 
 ROOT = Path(__file__).resolve().parent.parent
 DOCS = ROOT / 'docs'
-PACKAGE_META = ROOT / 'great-docs' / '_package_meta.json'
 _VERSION_BADGE = re.compile(r'<span class="version-badge"[^>]*>[^<]*</span>')
+# Code on a reference page, in the HTML and in its Markdown copy.
+HTML_CODE = re.compile(r'<code[^>]*>.*?</code>', re.DOTALL)
+MD_CODE = re.compile(r'`[^`\n]+`')
 
 
 def project_version() -> str:
     return tomllib.loads((ROOT / 'pyproject.toml').read_text(encoding='utf-8'))['project']['version']
 
 
-def release_date(version: str) -> str | None:
-    """YYYY-MM-DD for `version`, or None when it has not been released or tagged yet."""
-    if PACKAGE_META.is_file():
-        meta = json.loads(PACKAGE_META.read_text(encoding='utf-8'))
-        if meta.get('version') == version and meta.get('published_at'):
-            return meta['published_at'][:10]
-
+def release_date(version: str) -> Optional[str]:
+    """YYYY-MM-DD for `version`, or None when it has not been tagged yet."""
     tag = subprocess.run(
         ['git', 'log', '-1', '--format=%cs', f'refs/tags/v{version}'],
         cwd=ROOT,
@@ -57,14 +55,29 @@ def version_badge() -> str:
     date = release_date(version)
     if date is None:
         print(
-            f'[postprocess_site] WARNING: v{version} has no GitHub release or git tag yet; badge has no date',
+            f'[postprocess_site] WARNING: v{version} has no git tag yet; badge has no date',
             file=sys.stderr,
         )
         return f'<span class="version-badge">v{version}</span>'
     return f'<span class="version-badge" title="Released {date}">v{version}</span>'
 
 
-def main(argv: list[str] | None = None) -> int:
+def restore_ellipses(site: Path) -> int:
+    """Put `...` back in the reference's code spans; return the number of spans fixed."""
+    fixed = 0
+    for page in sorted((site / 'reference').glob('*')):
+        if page.suffix not in ('.html', '.md'):
+            continue
+        text = page.read_text(encoding='utf-8')
+        pattern = HTML_CODE if page.suffix == '.html' else MD_CODE
+        new_text = pattern.sub(lambda m: m.group(0).replace('…', '...'), text)
+        if new_text != text:
+            fixed += sum('…' in span for span in pattern.findall(text))
+            page.write_text(new_text, encoding='utf-8')
+    return fixed
+
+
+def main(argv: Optional[list[str]] = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument('--site', type=Path, default=DOCS, help='built site directory (default: docs/)')
     args = parser.parse_args(argv)
@@ -90,6 +103,15 @@ def main(argv: list[str] | None = None) -> int:
         print(
             '[postprocess_site] WARNING: no version badge found; Great Docs may have changed its markup '
             '(or the repo has no GitHub releases, in which case no badge is emitted)',
+            file=sys.stderr,
+        )
+
+    spans = restore_ellipses(site)
+    print(f'[postprocess_site] code spans with "..." restored: {spans}')
+    if spans == 0:
+        print(
+            '[postprocess_site] WARNING: none restored; check the types on reference/template.html. '
+            'If they read Callable[..., Any] without it, this fix can go',
             file=sys.stderr,
         )
     return 0

@@ -19,8 +19,7 @@ def item(item_id: int):
 
 into a finished `flask.Response`. The view returns a plain `dict`, the decorator pours it into the template, and when the lookup comes up empty one call swaps the page for your 404 template. Views return data; the decorator turns data into HTML. That split is the whole library, and this guide is the long version of it.
 
-
-# Where to go next
+## Where to go next
 
 - [Getting started](getting-started.md) takes an app from `pip install` to a rendered page in four moves: install, point the engine at a folder, write a template, decorate a view.
 - [Writing templates](writing-templates.md) is a Chameleon primer for people arriving from Jinja: interpolation, loops, conditions, attributes, METAL layouts, and the switch that lets Alpine.js and Vue attributes through.

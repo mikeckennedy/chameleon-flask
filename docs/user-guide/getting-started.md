@@ -2,8 +2,7 @@
 
 This page takes a Flask app from nothing to a rendered Chameleon page in four moves. Everything here works the same on Quart; the differences, which are few, get their own page in [Async views, Flask, and Quart](async-flask-and-quart.md).
 
-
-# Move one: install
+## Move one: install
 
 ``` bash
 uv add chameleon-flask
@@ -13,8 +12,7 @@ pip install chameleon_flask
 
 Hyphen or underscore, PyPI accepts both spellings of the name. The import is always `chameleon_flask` with an underscore. Python 3.10 or newer is required, and the only runtime dependencies are `flask[async]` and `Chameleon`. The `[async]` extra pulls in the small `asgiref` package that lets Flask run `async def` views; you get it whether or not you ever write one.
 
-
-# Move two: point the engine at a folder
+## Move two: point the engine at a folder
 
 Create a folder for your templates. Any layout works, but grouping templates by the view module that renders them pays off later, when you let the decorator derive template names on its own:
 
@@ -55,8 +53,7 @@ Two properties of this call matter from day one. It is one-shot: once it has suc
 
 `auto_reload` deserves its own sentence. With it on, Chameleon re-reads a template whenever its file changes, which is exactly what you want while editing templates and exactly what you don't want in production, where compiled templates should stay cached. Tie it to your dev-mode flag and forget about it.
 
-
-# Move three: write a template
+## Move three: write a template
 
 A Chameleon template is an HTML file. Here is the home page, with a loop and an expression:
 
@@ -82,8 +79,7 @@ Three things are going on, and they are most of Chameleon. `${title}` inserts a 
 
 The `.pt` extension is the Chameleon convention and the one this guide uses. Plain `.html` works too, and the bare decorator form described below checks for `.html` first.
 
-
-# Move four: decorate a view
+## Move four: decorate a view
 
 Decorate the view with the template path, relative to the folder from move two, and return a `dict`:
 
@@ -107,7 +103,6 @@ Register the blueprint in `app.py`, after [global_init()](../reference/global_in
 
 The decorator order matters in one respect: the route decorator goes outermost, `@chameleon_flask.template` directly under it. Flask registers whatever the route decorator receives, and that has to be the wrapper that produces a `Response`, not the raw view that returns a dict.
 
-
-# What you have now
+## What you have now
 
 Four moves, and the app renders Chameleon. From here the paths fork. If the template language is new to you, read [Writing templates](writing-templates.md) next. If you know Chameleon from Pyramid and want the rules of the decorator, go to [Decorating views](decorating-views.md). And the [example app](https://github.com/mikeckennedy/chameleon-flask/tree/main/example) in the repository is these four moves plus a 404 page and an XML response, in two files you can run right now.

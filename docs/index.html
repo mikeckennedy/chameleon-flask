@@ -2,12 +2,17 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.11.9">
+<style>html:not(.theme-loaded){visibility:hidden}html:not(.theme-loaded) body{visibility:hidden;opacity:0}</style>
+<noscript><style>html:not(.theme-loaded),html:not(.theme-loaded) body{visibility:visible!important;opacity:1!important}</style></noscript>
+<meta name="generator" content="quarto-1.11.10">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
+<meta name="description" content="Adds integration of the Chameleon template language to Flask and Quart.">
 
-<title>chameleon-flask | chameleon-flask</title>
+<title>chameleon-flask</title>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "chameleon-flask", "description": "Adds integration of the Chameleon template language to Flask and Quart.", "codeRepository": "https://github.com/mikeckennedy/chameleon-flask", "license": "https://opensource.org/licenses/MIT", "url": "https://mkennedy.codes/docs/chameleon-flask", "documentation": "https://mkennedy.codes/docs/chameleon-flask", "programmingLanguage": {"@type": "ComputerLanguage", "name": "Python"}}</script>
+<meta property="og:type" content="website">
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -78,10 +83,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-9411a706d08770b9e0c434f3159337ed.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-80fa9186231ac81bbb96b2930892fdc2.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -111,41 +116,27 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 }</script>
 <script async="" src="https://uma.mkennedy.codes/script.js" data-website-id="fc9b6770-3b44-4073-944e-4a4f0e79f66a"></script>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-<script>document.head.appendChild(Object.assign(document.createElement('link'),{rel:'stylesheet',href:(document.querySelector('meta[name="quarto:offset"]')||{content:''}).content+'termshow.css'}));</script>
-<script>document.head.appendChild(Object.assign(document.createElement('link'),{rel:'stylesheet',href:(document.querySelector('meta[name="quarto:offset"]')||{content:''}).content+'gd-lightbox.css'}));</script>
-<script>(function(){var s=document.createElement('script');var m=document.querySelector('meta[name="quarto:offset"]');s.src=(m?m.content:'')+'gd-lightbox.js';s.defer=true;document.head.appendChild(s);})();</script>
-<script>document.head.appendChild(Object.assign(document.createElement('link'),{rel:'stylesheet',href:(document.querySelector('meta[name="quarto:offset"]')||{content:''}).content+'gd-lightbox-compare.css'}));</script>
-<script>(function(){var s=document.createElement('script');var m=document.querySelector('meta[name="quarto:offset"]');s.src=(m?m.content:'')+'gd-lightbox-compare.js';s.defer=true;document.head.appendChild(s);})();</script>
-<script>document.head.appendChild(Object.assign(document.createElement('link'),{rel:'stylesheet',href:(document.querySelector('meta[name="quarto:offset"]')||{content:''}).content+'gd-lightbox-annotate.css'}));</script>
-<script>(function(){var s=document.createElement('script');var m=document.querySelector('meta[name="quarto:offset"]');s.src=(m?m.content:'')+'gd-lightbox-annotate.js';s.defer=true;document.head.appendChild(s);})();</script>
-<script src="theme-init.js"></script>
+<link rel="stylesheet" href="./gd-lightbox.css">
+<script defer="" src="./gd-lightbox.js"></script>
+<link rel="stylesheet" href="./gd-lightbox-compare.css">
+<script defer="" src="./gd-lightbox-compare.js"></script>
+<link rel="stylesheet" href="./gd-lightbox-annotate.css">
+<script defer="" src="./gd-lightbox-annotate.js"></script>
+<meta name="gd-wide-layout" data-default="normal" data-min-viewport="1600">
+<style id="gd-wide-layout-vars">:root{--gd-wide-content-scale:1.5;--gd-wide-sidebar-scale:1.2;}</style>
+<script src="./theme-init.js"></script>
+<style>:root{--gd-nav-prefix-api:"API";--gd-nav-prefix-cli:"CLI";--gd-nav-prefix-mcp:"MCP";}</style>
+<link rel="canonical" href="https://mkennedy.codes/docs/chameleon-flask/">
+<meta property="og:url" content="https://mkennedy.codes/docs/chameleon-flask/">
+<link rel="alternate" type="text/markdown" href="index.md">
 
 
-  <link rel="canonical" href="https://mkennedy.codes/docs/chameleon-flask/">
-  <meta name="description" content="Adds integration of the Chameleon template language to Flask and Quart.">
-  <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "SoftwareSourceCode",
-  "name": "chameleon-flask",
-  "description": "Adds integration of the Chameleon template language to Flask and Quart.",
-  "license": "https://opensource.org/licenses/MIT",
-  "url": "https://mkennedy.codes/docs/chameleon-flask",
-  "documentation": "https://mkennedy.codes/docs/chameleon-flask",
-  "programmingLanguage": {
-    "@type": "ComputerLanguage",
-    "name": "Python"
-  }
-}
-</script>
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="chameleon-flask | chameleon-flask">
-  <meta property="og:description" content="Adds integration of the Chameleon template language to Flask and Quart.">
-  <meta property="og:url" content="https://mkennedy.codes/docs/chameleon-flask">
-  <meta property="og:site_name" content="chameleon-flask">
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="chameleon-flask | chameleon-flask">
-  <meta name="twitter:description" content="Adds integration of the Chameleon template language to Flask and Quart.">
+<meta property="og:title" content="chameleon-flask">
+<meta property="og:description" content="Adds integration of the Chameleon template language to Flask and Quart.">
+<meta property="og:site_name" content="chameleon-flask">
+<meta name="twitter:title" content="chameleon-flask">
+<meta name="twitter:description" content="Adds integration of the Chameleon template language to Flask and Quart.">
+<meta name="twitter:card" content="summary">
 </head>
 
 <body class="nav-fixed gd-homepage quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
@@ -179,15 +170,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </ul>
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
   <li class="nav-item">
-    <span class="nav-link">
-<div id="github-widget" data-owner="mikeckennedy" data-repo="chameleon-flask" data-stars="8" data-forks="0"></div>
-    </span>
+    <a class="nav-link" href="https://github.com/mikeckennedy/chameleon-flask"> 
+<span class="menu-text"><span id="repository-widget" data-provider="github" data-label="GitHub" data-url="https://github.com/mikeckennedy/chameleon-flask" data-issues-url="https://github.com/mikeckennedy/chameleon-flask/issues" data-requests-url="https://github.com/mikeckennedy/chameleon-flask/pulls" data-releases-url="https://github.com/mikeckennedy/chameleon-flask/releases" data-fork-url="https://github.com/mikeckennedy/chameleon-flask/fork" data-public-api="https://api.github.com/repos/mikeckennedy/chameleon-flask" data-stars="8" data-forks="0"></span></span></a>
   </li>  
 </ul>
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
 </div>
-            <div id="quarto-search" class=""></div>
+            <div id="quarto-search" class="" title="Search"></div>
       </div> <!-- /container-fluid -->
     </nav>
 </header>
@@ -212,7 +202,7 @@ section.level2:first-of-type > h2:first-child,
 }
 </style>
 
-<div class="no-row-height column-margin column-container"><div class="">
+<div class="no-row-height column-margin column-container"><div class="gd-homepage-sidebar">
 <section id="links" class="level3">
 <h3 class="anchored" data-anchor-id="links">Links</h3>
 <p><a href="https://pypi.org/project/chameleon_flask/">View on PyPI<svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: -0.05em; margin-left: 0em; margin-top: 0.1em;" viewbox="0 0 24 24"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a><br> <a href="https://github.com/mikeckennedy/chameleon-flask/issues">Issues<svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: -0.05em; margin-left: 0em; margin-top: 0.1em;" viewbox="0 0 24 24"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a><br> <a href="https://github.com/sponsors/mikeckennedy">Funding<svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: -0.05em; margin-left: 0em; margin-top: 0.1em;" viewbox="0 0 24 24"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a><br> <a href="https://pypi.org/project/chameleon-flask/">Pypi<svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: -0.05em; margin-left: 0em; margin-top: 0.1em;" viewbox="0 0 24 24"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a><br></p>
@@ -304,7 +294,7 @@ section.level2:first-of-type > h2:first-child,
 <span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>BASE_DIR <span class="op">=</span> Path(<span class="va">__file__</span>).resolve().parent</span>
 <span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>template_folder <span class="op">=</span> <span class="bu">str</span>(BASE_DIR <span class="op">/</span> <span class="st">'templates'</span>)</span>
 <span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>chameleon_flask.global_init(template_folder, auto_reload<span class="op">=</span>dev_mode)</span></code></pre></div>
-<p><a href="reference/global_init.html#chameleon_flask.global_init" class="gdls-link gdls-code">global_init()</a> builds one Chameleon template loader for the whole process. Do this once, before you define your views. The call is deliberately one-shot: a second <a href="reference/global_init.html#chameleon_flask.global_init" class="gdls-link gdls-code">global_init()</a> buried in some module is ignored rather than swapping your template folder out from under you (pass <code>cache_init=False</code> if you really do mean it).</p>
+<p><a href="./reference/global_init.html#chameleon_flask.global_init" class="gdls-link gdls-code">global_init()</a> builds one Chameleon template loader for the whole process. Do this once, before you define your views. The call is deliberately one-shot: a second <a href="./reference/global_init.html#chameleon_flask.global_init" class="gdls-link gdls-code">global_init()</a> buried in some module is ignored rather than swapping your template folder out from under you (pass <code>cache_init=False</code> if you really do mean it).</p>
 <p><code>auto_reload</code> deserves its own sentence. With it on, Chameleon re-reads a template whenever its file changes, which is exactly what you want while you are editing templates and exactly what you don’t want in production, where the compiled templates should stay cached. Tie it to your dev-mode flag and forget about it.</p>
 </section>
 <section id="decorating-views" class="level2">
@@ -329,7 +319,7 @@ section.level2:first-of-type > h2:first-child,
 <span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> flask.redirect(<span class="st">'/login'</span>)  <span class="co"># A Response: passed through, template never runs.</span></span>
 <span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> {<span class="st">'user'</span>: user}</span></code></pre></div>
-<p>Return anything other than a <code>dict</code> or a <code>Response</code> and you get a <a href="reference/FlaskChameleonException.html#chameleon_flask.FlaskChameleonException" class="gdls-link gdls-code">FlaskChameleonException</a> naming the type, rather than a mysterious 500.</p>
+<p>Return anything other than a <code>dict</code> or a <code>Response</code> and you get a <a href="./reference/FlaskChameleonException.html#chameleon_flask.FlaskChameleonException" class="gdls-link gdls-code">FlaskChameleonException</a> naming the type, rather than a mysterious 500.</p>
 <p>Everything works the same on a Quart app. Decorate your async Quart views and return a dict or a <code>quart.Response</code>. The library never imports Quart; it recognizes Quart responses through the werkzeug base class the two frameworks share.</p>
 </section>
 <section id="content-type-and-status-code" class="level2">
@@ -347,11 +337,11 @@ section.level2:first-of-type > h2:first-child,
 <span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="at">@chameleon_flask.template</span></span>
 <span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> index():</span>
 <span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> {<span class="st">'message'</span>: <span class="st">'Hello world'</span>}  <span class="co"># renders templates/views/index.pt</span></span></code></pre></div>
-<p>The name is resolved once, when the view is decorated, so call <a href="reference/global_init.html#chameleon_flask.global_init" class="gdls-link gdls-code">global_init()</a> before defining views when you rely on this form.</p>
+<p>The name is resolved once, when the view is decorated, so call <a href="./reference/global_init.html#chameleon_flask.global_init" class="gdls-link gdls-code">global_init()</a> before defining views when you rely on this form.</p>
 </section>
 <section id="friendly-404s" class="level2">
 <h2 class="anchored" data-anchor-id="friendly-404s">Friendly 404s</h2>
-<p>Every catalog has a missing item. A thoughtful site answers a request for it with a <a href="http://www.instantshift.com/2019/10/16/user-friendly-404-pages/">real 404 page</a> in the site’s own look, with navigation and a way back, rather than the framework’s bare error text. Call <a href="reference/not_found.html#chameleon_flask.not_found" class="gdls-link gdls-code">chameleon_flask.not_found()</a> at the point where the lookup fails and stop worrying about the rest of the function:</p>
+<p>Every catalog has a missing item. A thoughtful site answers a request for it with a <a href="http://www.instantshift.com/2019/10/16/user-friendly-404-pages/">real 404 page</a> in the site’s own look, with navigation and a way back, rather than the framework’s bare error text. Call <a href="./reference/not_found.html#chameleon_flask.not_found" class="gdls-link gdls-code">chameleon_flask.not_found()</a> at the point where the lookup fails and stop worrying about the rest of the function:</p>
 <div class="sourceCode" id="cb11"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="at">@app.get</span>(<span class="st">'/catalog/item/&lt;int:item_id&gt;'</span>)</span>
 <span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="at">@chameleon_flask.template</span>(<span class="st">'catalog/item.pt'</span>)</span>
 <span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> item(item_id: <span class="bu">int</span>):</span>
@@ -360,7 +350,7 @@ section.level2:first-of-type > h2:first-child,
 <span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>        chameleon_flask.not_found()</span>
 <span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> {<span class="st">'item'</span>: item}</span></code></pre></div>
-<p>The decorator catches the exception that <a href="reference/not_found.html#chameleon_flask.not_found" class="gdls-link gdls-code">not_found()</a> raises and renders <code>templates/errors/404.pt</code> with status code 404. Pass a different template path to <a href="reference/not_found.html#chameleon_flask.not_found" class="gdls-link gdls-code">not_found()</a> if one page should have its own flavor of missing, but you don’t have to.</p>
+<p>The decorator catches the exception that <a href="./reference/not_found.html#chameleon_flask.not_found" class="gdls-link gdls-code">not_found()</a> raises and renders <code>templates/errors/404.pt</code> with status code 404. Pass a different template path to <a href="./reference/not_found.html#chameleon_flask.not_found" class="gdls-link gdls-code">not_found()</a> if one page should have its own flavor of missing, but you don’t have to.</p>
 </section>
 <section id="alpine.js-vue-and-friends" class="level2">
 <h2 class="anchored" data-anchor-id="alpine.js-vue-and-friends">Alpine.js, Vue, and friends</h2>
@@ -389,9 +379,9 @@ section.level2:first-of-type > h2:first-child,
 <p>A few things are worth knowing before they find you:</p>
 <ul>
 <li><strong>Decorator order matters.</strong> Put the route decorator outermost and <code>@template</code> directly above the function. The route has to register the wrapper that produces a <code>Response</code>, not the raw view that returns a dict.</li>
-<li><strong>Names are resolved at decoration time.</strong> The bare <code>@template</code> form looks up its template file when your module is imported. If <a href="reference/global_init.html#chameleon_flask.global_init" class="gdls-link gdls-code">global_init()</a> hasn’t run yet, it assumes a folder named <code>templates</code> relative to the working directory.</li>
+<li><strong>Names are resolved at decoration time.</strong> The bare <code>@template</code> form looks up its template file when your module is imported. If <a href="./reference/global_init.html#chameleon_flask.global_init" class="gdls-link gdls-code">global_init()</a> hasn’t run yet, it assumes a folder named <code>templates</code> relative to the working directory.</li>
 <li><strong>An async view behind another decorator.</strong> On Flask with Python 3.12 or newer, stack your decorators in any order; the library hands Flask something it can run either way. On Quart, and on older Pythons, keep <code>@template</code> directly under the route and put your sync decorators beneath it with <code>functools.wraps</code>, or make them async.</li>
-<li><strong><code>encoding</code> is a reserved key.</strong> Chameleon takes it as a render argument, so a model containing <code>encoding</code> is rejected with a clear <a href="reference/FlaskChameleonException.html#chameleon_flask.FlaskChameleonException" class="gdls-link gdls-code">FlaskChameleonException</a> instead of a confusing traceback. Rename the key.</li>
+<li><strong><code>encoding</code> is a reserved key.</strong> Chameleon takes it as a render argument, so a model containing <code>encoding</code> is rejected with a clear <a href="./reference/FlaskChameleonException.html#chameleon_flask.FlaskChameleonException" class="gdls-link gdls-code">FlaskChameleonException</a> instead of a confusing traceback. Rename the key.</li>
 <li><strong>It’s <code>content_type</code>, not <code>mimetype</code>.</strong> The decorator keyword was renamed in an earlier release.</li>
 </ul>
 </section>
@@ -822,28 +812,37 @@ section.level2:first-of-type > h2:first-child,
 </div> <!-- /content -->
 <footer class="footer">
   <div class="nav-footer">
-<div class="nav-footer-center">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
 <p>Developed by <strong>Michael&nbsp;Kennedy</strong>.<br>Site created with <strong>Great&nbsp;Docs</strong>.</p>
 </div>
-</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
 </footer>
-<script src="github-widget.js"></script>
-<script src="sidebar-wrap.js"></script>
-<script>(function(){var s=document.createElement('script');var m=document.querySelector('meta[name="quarto:offset"]');s.src=(m?m.content:'')+'sidebar-float.js';document.body.appendChild(s);})();</script>
-<script src="sidebar-filter.js"></script>
-<script src="dark-mode-toggle.js"></script>
-<script src="back-to-top.js"></script>
-<script>(function(){var s=document.createElement('script');var m=document.querySelector('meta[name="quarto:offset"]');s.src=(m?m.content:'')+'on-this-page.js';document.body.appendChild(s);})();</script>
-<script src="keyboard-nav.js"></script>
-<script src="copy-code.js"></script>
-<script src="details.js"></script>
-<script src="mermaid-renderer.js"></script>
-<script src="tooltips.js"></script>
-<script>(function(){var s=document.createElement('script');var m=document.querySelector('meta[name="quarto:offset"]');s.src=(m?m.content:'')+'color-swatch.js';document.body.appendChild(s);})();</script>
-<script src="responsive-tables.js"></script>
-<script>(function(){var s=document.createElement('script');var m=document.querySelector('meta[name="quarto:offset"]');s.src=(m?m.content:'')+'video-embed.js';document.body.appendChild(s);})();</script>
-<script>(function(){var s=document.createElement('script');var m=document.querySelector('meta[name="quarto:offset"]');s.src=(m?m.content:'')+'termshow.js';document.body.appendChild(s);})();</script>
-<script src="navbar-widgets.js"></script>
+<script src="./repository-widget.js"></script>
+<script src="./copy-page.js"></script>
+<script src="./sidebar-wrap.js"></script>
+<script src="./sidebar-float.js"></script>
+<script src="./sticky-sidebars.js"></script>
+<script src="./sidebar-filter.js"></script>
+<script src="./dark-mode-toggle.js"></script>
+<script src="./back-to-top.js"></script>
+<script src="./on-this-page.js"></script>
+<script src="./wide-layout.js"></script>
+<script src="./keyboard-nav.js"></script>
+<script src="./copy-code.js"></script>
+<script src="./heading-anchors.js"></script>
+<script src="./details.js"></script>
+<script src="./mermaid-renderer.js"></script>
+<script src="./tooltips.js"></script>
+<script src="./color-swatch.js"></script>
+<script src="./responsive-tables.js"></script>
+<script src="./video-embed.js"></script>
+<script src="./navbar-widgets.js"></script>
 
 
 

@@ -1,7 +1,8 @@
 ---
 name: chameleon_flask
-description: >
-  Adds integration of the Chameleon template language to Flask and Quart. Use when writing Python code that uses the chameleon_flask package.
+description: >-
+  Adds integration of the Chameleon template language to Flask and Quart. Use
+  when writing Python code that uses the chameleon_flask package.
 license: MIT
 compatibility: Requires Python >=3.10.
 ---
@@ -218,3 +219,4 @@ Every page on the documentation site has a plain-Markdown twin: swap the `.html`
 - [Full documentation](https://mkennedy.codes/docs/chameleon-flask/)
 - [llms.txt](llms.txt) — Indexed API reference for LLMs
 - [llms-full.txt](llms-full.txt) — Comprehensive documentation for LLMs
+- [Source code](https://github.com/mikeckennedy/chameleon-flask)
